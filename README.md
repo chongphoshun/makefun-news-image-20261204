@@ -10,7 +10,7 @@ A single self-contained Node program (`main.ts`, stdlib only — no network, no 
 
 ## The front page
 
-- **Masthead:** "THE WORLD IN ONE DAY" — Friday 4 December 2026, 23 dated stories, 10 regions.
+- **Masthead:** "THE WORLD IN ONE DAY" — Friday 4 December 2026, 23 dated stories, 9 regions.
 - **3 leads** with drawn scenes: US jobs shock (−6,000 payrolls, first negative print), Papua toll 62 (police say), Kyiv day of mourning (flags half-mast).
 - **8 main stories** as cards with mini-scenes: Hormuz tankers, OECD growth 3.2%, FTSE 100 over 11,000, OpenAI miss, Bitcoin ~$52,300, Saudi missile intercept, Trump on Israel–Iran, Kyiv toll 14.
 - **12 briefs**, each numbered with its own place kicker and "4 DEC 2026" date: Black Sea ship claim, Moscow summons, 918 drones, Pakistan PM in Tehran, Iran on Hormuz, chess Game 9 in play, Sudan compound hit, snooker quarters begin, ECB hike, gold slide, and the two scheduled Trump appearances (TSMC Arizona, Reagan Forum) framed as **DUE FRIDAY** — the speeches had not happened yet at build time.

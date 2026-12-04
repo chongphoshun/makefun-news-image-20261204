@@ -375,8 +375,7 @@ function miniScene(kind, x, y, w, h) {
     fillRect(x + 14, y + h - 16, w - 28, 16, [120, 118, 110]);
     fillRect(x + 20, y + 8, 8, 12, [0, 91, 172]);
     fillRect(x + 34, y + 8, 8, 12, [200, 200, 190]);
-    drawText(x + 52, y + 8, "TRUMP", 1.8, INK);
-    drawText(x + 52, y + 22, "ISRAEL - IRAN", 1.3, PAPER);
+    drawText(x + 52, y + 2, "TRUMP", 1.8, INK); // fully on sky, clear of the podium bar (starts y+16)
   } else if (kind === "skyline") {
     fillRect(x, y + h - 8, w, 8, [60, 60, 60]);
     fillRect(x + 10, y + 10, 18, 20, [52, 52, 52]);
@@ -384,8 +383,8 @@ function miniScene(kind, x, y, w, h) {
     fillRect(x + 58, y + 14, 16, 16, [52, 52, 52]);
     fillRect(x + 78, y + 8, 20, 22, [40, 40, 40]);
     circle(x + 88, y + 6, 4, [150, 150, 150]);
-    drawText(x + 104, y + 8, "14", 2.2, RED);
-    drawText(x + 104, y + 24, "DEAD", 1.1, PAPER);
+    // v1.1: "14 DEAD" label removed — it sat on the ground-bar edge, half-illegible.
+    // The card headline ("KYIV TOLL: 14 DEAD") carries the figure now.
   }
 }
 
@@ -411,26 +410,26 @@ function drawMap(x, y, w, h) {
   fillRect(x + 306, y + 100, 10, 4, LAND);
   // Australia
   poly([[x + 276, y + 132], [x + 306, y + 130], [x + 312, y + 144], [x + 288, y + 150], [x + 274, y + 142]], LAND);
-  // story dots: [mx, my, n] in map coords
+  // story dots: [mx, my, n] in map coords — n MUST match the tally below (one region per story, total 23)
   const dots = [
     [52, 52, 3],   // USA
     [188, 48, 5],  // Ukraine
     [206, 62, 4],  // Middle East
     [282, 108, 1], // Papua
-    [252, 56, 1],  // East Asia (Kospi)
     [232, 62, 1],  // South Asia
     [186, 96, 1],  // Sudan / Africa
     [168, 44, 2],  // UK
+    [170, 60, 3],  // Europe
+    [120, 110, 3], // Markets (Atlantic — global market stories)
   ];
   for (const [dx, dy, n] of dots) {
     circle(x + dx, y + dy, 7, RED);
     drawText(x + dx - 2, y + dy - 5, String(n), 1.4, PAPER);
   }
-  // region tally under the map
+  // region tally — v1.1: each story counted in exactly ONE region (M4 counted under MARKETS, not double-counted); total 23
   const tally = [
-    ["UKRAINE", "5"], ["MIDDLE EAST", "4"], ["USA", "3"], ["MARKETS", "4"],
-    ["UK", "2"], ["EUROPE", "2"], ["PAPUA", "1"], ["S. ASIA", "1"],
-    ["AFRICA", "1"], ["E. ASIA", "1"],
+    ["UKRAINE", "5"], ["MIDDLE EAST", "4"], ["USA", "3"], ["EUROPE", "3"], ["MARKETS", "3"],
+    ["UK", "2"], ["PAPUA", "1"], ["S. ASIA", "1"], ["AFRICA", "1"],
   ];
   let ty = y + 162;
   for (let i = 0; i < tally.length; i += 2) {
@@ -476,7 +475,7 @@ const MAINS = [
   { kicker: "GLOBAL - 4 DEC 2026", headline: "BITCOIN STEADIES", deck: "AFTER 3 DEC CRASH -12%", scene: "coin" },
   { kicker: "RIYADH - 4 DEC 2026", headline: "SAUDI STOPS MISSILE", deck: "HOUTHI MISSILE AT RIYADH", scene: "missile" },
   { kicker: "WASHINGTON - 4 DEC 2026", headline: "TRUMP BACKS STRIKES", deck: "ON IRAN - MAKE SENSE", scene: "podium" },
-  { kicker: "KYIV - 4 DEC 2026", headline: "KYIV TOLL 14 - UN WARNING", deck: "33 DEAD IN 3 DAYS", scene: "skyline" },
+  { kicker: "KYIV - 4 DEC 2026", headline: "KYIV TOLL: 14 DEAD", deck: "33 DEAD IN 3 DAYS", scene: "skyline" },
 ];
 const BRIEFS = [
   { n: "01", kicker: "BLACK SEA - 4 DEC 2026", headline: "RUSSIA CLAIMS BLACK SEA SHIP HIT" },
@@ -504,7 +503,7 @@ const NUMBERS = [
 // ---------------------------------------------------------------- layout
 function drawMasthead() {
   drawTextCentered(W / 2, 10, "THE WORLD IN ONE DAY", 6, NAVY);
-  drawTextCentered(W / 2, 60, "FRIDAY 4 DECEMBER 2026 | 23 DATED STORIES | 10 REGIONS", 2, INK);
+  drawTextCentered(W / 2, 60, "FRIDAY 4 DECEMBER 2026 | 23 DATED STORIES | 9 REGIONS", 2, INK);
   hline(24, 82, W - 48, NAVY, 3);
   hline(24, 87, W - 48, NAVY, 1);
 }

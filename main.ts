@@ -663,7 +663,7 @@ function render(): void {
 
   // ---- masthead
   drawTextCentered(F_TITLE(), W / 2, 46, "THE WORLD IN ONE DAY", INK);
-  drawTextCentered(F_KICK(), W / 2, 62, "FRIDAY, 4 DECEMBER 2026  ·  30 DATED STORIES  ·  11+ REGIONS", MUTED);
+  drawTextCentered(F_KICK(), W / 2, 62, "FRIDAY, 4 DECEMBER 2026  ·  30 DATED STORIES  ·  7 REGIONS", MUTED);
   rect(8, 68, W - 16, 2, INK);
 
   // ---- BY THE NUMBERS band

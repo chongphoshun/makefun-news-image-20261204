@@ -1,6 +1,9 @@
-// news-image-20261204 v2 — "THE WORLD IN ONE DAY"
-// Fresh build, Node 22, zero dependencies. Renders 30 verified stories
-// (3 leads + 12 mains + 15 briefs) to /output/entry.png, 1024x1024.
+// news-image-20261204 v2.2 — "THE WORLD IN ONE DAY"
+// Medium revision of v2.1, Node 22, zero dependencies. Renders 30 verified
+// stories (3 leads + 12 mains + 15 briefs) to /output/entry.png, 1024x1024.
+// v2.2: WHY IT MATTERS on every main card, UTC TIMELINE strip, Reagan main
+// dropped (speech 00:00 UTC 5 Dec — now in DATE CHECK), Tunisia/Bolton/Yoon/
+// Hezbollah/Milei added, region tally recomputed (8 regions).
 // Text is drawn from embedded DejaVu Serif/Sans glyph atlases in ./fonts
 // (generated from system fonts at build time; no font dependency at run).
 // Deterministic: no clock, no randomness, fixed palettes.
@@ -425,7 +428,7 @@ function sceneWallSt(x: number, y: number, w: number, h: number): void {
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 8; c++) {
       const rw = Math.floor(w / 8) - 4;
-      rect(x + c * Math.floor(w / 8) + 2, y + 6 + r * 13, rw, 9, (r + c) % 3 === 0 ? [120, 30, 26] : RED);
+      rect(x + c * Math.floor(w / 8) + 2, y + 5 + r * 12, rw, 8, (r + c) % 3 === 0 ? [120, 30, 26] : RED);
     }
   }
   line(x + 6, y + 6, x + w - 8, y + h - 6, [255, 90, 70]);
@@ -437,32 +440,31 @@ function sceneTsmc(x: number, y: number, w: number, h: number): void {
   rect(x + w * 0.08, y + h * 0.3, w * 0.6, h * 0.7, [240, 240, 236]);
   rect(x + w * 0.08, y + h * 0.3, w * 0.6, 6, [29, 78, 137]);
   for (let r = 0; r < 3; r++)
-    for (let c = 0; c < 5; c++) rect(x + w * 0.12 + c * 22, y + h * 0.42 + r * 12, 14, 8, [120, 170, 210]);
+    for (let c = 0; c < 5; c++) rect(x + w * 0.12 + c * 22, y + h * 0.42 + r * 8, 14, 6, [120, 170, 210]);
   line(x + w * 0.72, y + h * 0.15, x + w * 0.9, y + h * 0.75, [200, 160, 40]);
   tri(x + w * 0.88, y + h * 0.7, x + w * 0.96, y + h * 0.82, x + w * 0.82, y + h * 0.86, [220, 180, 50]);
   rect(x, y + h - 5, w, 5, [90, 120, 70]);
 }
-function sceneReagan(x: number, y: number, w: number, h: number): void {
-  rect(x, y, w, h, [36, 52, 84]);
-  for (let i = 0; i < 4; i++) {
-    rect(x + 12 + i * Math.floor(w / 4), y + 6, 8, h - 12, [220, 214, 198]);
-  }
-  rect(x + 6, y + 4, w - 12, 5, [220, 214, 198]);
+function sceneTunisia(x: number, y: number, w: number, h: number): void {
+  rect(x, y, w, h, [214, 228, 240]);
+  circle(x + w * 0.8, y + h * 0.22, 8, [250, 200, 60]);
+  rect(x, y + h * 0.55, w, h * 0.45, [22, 80, 120]);
   poly(
     [
-      [x + w * 0.42, y + h * 0.55],
-      [x + w * 0.58, y + h * 0.55],
-      [x + w * 0.62, y + h],
-      [x + w * 0.38, y + h],
+      [x + w * 0.2, y + h * 0.62],
+      [x + w * 0.72, y + h * 0.62],
+      [x + w * 0.62, y + h * 0.78],
+      [x + w * 0.3, y + h * 0.78],
     ],
     [90, 60, 40]
   );
-  vline(x + w * 0.14, y + 8, 22, [200, 200, 200]);
-  rect(x + w * 0.14, y + 8, 18, 5, RED);
-  rect(x + w * 0.14, y + 13, 18, 5, WHITE);
-  rect(x + w * 0.14, y + 18, 18, 5, RED);
-  vline(x + w * 0.82, y + 8, 22, [200, 200, 200]);
-  rect(x + w * 0.82, y + 8, 18, 12, BLUE);
+  vline(x + w * 0.46, y + h * 0.3, Math.floor(h * 0.32), [60, 45, 30]);
+  tri(x + w * 0.46, y + h * 0.32, x + w * 0.46, y + h * 0.6, x + w * 0.68, y + h * 0.6, [240, 236, 224]);
+  for (let i = 0; i < 3; i++) {
+    const wx = x + w * (0.1 + i * 0.3);
+    line(wx, y + h * 0.88, wx + 12, y + h * 0.88, [240, 240, 236]);
+  }
+  ring(x + w * 0.82, y + h * 0.7, 5, [250, 200, 60]);
 }
 function sceneHormuz(x: number, y: number, w: number, h: number): void {
   rect(x, y, w, h, [22, 80, 120]);
@@ -599,7 +601,7 @@ const LEADS: Lead[] = [
     kicker: "KYIV · 4 DEC 2026",
     badge: "CONFIRMED",
     headline: "KYIV MOURNS",
-    deck: "Day of mourning for 13 killed in 2–3 Dec strikes; toll now 14 dead, 88 hurt.",
+    deck: "Day of mourning for 13 killed in 2–3 Dec strikes — then fresh evening missiles hit homes: 2 killed, 11+ wounded.",
     scene: sceneKyiv,
   },
 ];
@@ -608,21 +610,22 @@ interface Main {
   badge: string;
   headline: string;
   deck: string;
+  why: string;
   scene: (x: number, y: number, w: number, h: number) => void;
 }
 const MAINS: Main[] = [
-  { kicker: "NEW YORK · 4 DEC 2026", badge: "CONFIRMED", headline: "WALL ST SINKS ON JOBS SHOCK", deck: "Nasdaq −2.37% · S&P −1.47%", scene: sceneWallSt },
-  { kicker: "PHOENIX · 4 DEC 2026", badge: "CLAIM", headline: "TRUMP AT TSMC: “$365BN” CLAIM", deck: "Trump: $365bn. TSMC: $265bn.", scene: sceneTsmc },
-  { kicker: "SIMI VALLEY · 4 DEC 2026", badge: "CLAIM", headline: "TRUMP KEYNOTES REAGAN FORUM", deck: "First sitting president; $1.5tn", scene: sceneReagan },
-  { kicker: "HORMUZ · 4 DEC 2026", badge: "CLAIM", headline: "THREE TANKERS HIT IN HORMUZ", deck: "IRGC claims 3 tankers mined.", scene: sceneHormuz },
-  { kicker: "MUMBAI · 4 DEC 2026", badge: "OFFICIAL", headline: "RBI HIKES TO 6.00%", deck: "Repo +50bps; GDP forecast 7.5%.", scene: sceneRbi },
-  { kicker: "SYDNEY · 4 DEC 2026", badge: "CONFIRMED", headline: "WOOLWORTHS BREACH: 14M RECORDS", deck: "Database holding ~14m records.", scene: sceneWoolies },
-  { kicker: "SEOUL · 4 DEC 2026", badge: "CONFIRMED", headline: "KOSPI CRASHES 5.01%", deck: "Samsung −6.07%, Hynix −6.28%.", scene: sceneKospi },
-  { kicker: "SYDNEY · 4 DEC 2026", badge: "CONFIRMED", headline: "SYDNEY SWELTERS PAST 41°C", deck: "41.1°C at airport; night 25.5°C.", scene: sceneSydney },
-  { kicker: "PARIS · 4 DEC 2026", badge: "CONFIRMED", headline: "OECD LIFTS GROWTH TO 3.2%", deck: "Growth raised to 3.2%; AI cited.", scene: sceneOecd },
-  { kicker: "LONDON · 4 DEC 2026", badge: "CONFIRMED", headline: "FTSE 100 BREAKS 11,000", deck: "First time past 11,000.", scene: sceneFtse },
-  { kicker: "PARIS · 4 DEC 2026", badge: "CONFIRMED", headline: "40 NATIONS TARGET SHADOW FLEET", deck: "600+ ships; boarding to tighten.", scene: sceneParis },
-  { kicker: "GENEVA · 4 DEC 2026", badge: "CONFIRMED", headline: "CHESS GAME 9: DRAW", deck: "Draw in 41 moves; lead 5.5–3.5.", scene: sceneChess },
+  { kicker: "NEW YORK · 4 DEC 2026", badge: "CONFIRMED", headline: "WALL ST SINKS ON JOBS SHOCK", deck: "Nasdaq −2.37% · Bitcoin <$50,000", why: "The jobs shock plus AI doubts erased a week of gains in one day.", scene: sceneWallSt },
+  { kicker: "PHOENIX · 4 DEC 2026", badge: "CLAIM", headline: "TRUMP AT TSMC: \"$365BN\" CLAIM", deck: "Trump: $365bn. TSMC: $265bn.", why: "The $100bn gap between the claim and the company line became the day's fact-check.", scene: sceneTsmc },
+  { kicker: "TUNIS · 4 DEC 2026", badge: "CONFIRMED", headline: "TUNISIA: MIGRANT BOAT SINKS, 23+ DEAD", deck: "23+ dead incl. 4 children; 14+ rescued.", why: "The deadliest Mediterranean crossing of the week — four of the dead were children.", scene: sceneTunisia },
+  { kicker: "HORMUZ · 4 DEC 2026", badge: "CLAIM", headline: "THREE TANKERS HIT IN HORMUZ", deck: "IRGC claims 3 tankers mined.", why: "Three tankers mined in the world's key oil chokepoint — Brent spiked.", scene: sceneHormuz },
+  { kicker: "MUMBAI · 4 DEC 2026", badge: "OFFICIAL", headline: "RBI HIKES TO 6.00%", deck: "Repo +50bps; GDP forecast 7.5%.", why: "India's biggest hike in four years — inflation broke the 6% ceiling.", scene: sceneRbi },
+  { kicker: "SYDNEY · 4 DEC 2026", badge: "CONFIRMED", headline: "WOOLWORTHS BREACH: 14M RECORDS", deck: "Database holding ~14m records.", why: "One of Australia's biggest-ever customer-data breaches — on the day a court ruled its discounts misleading.", scene: sceneWoolies },
+  { kicker: "SEOUL · 4 DEC 2026", badge: "CONFIRMED", headline: "KOSPI CRASHES 5.01%", deck: "Samsung −6.07%, Hynix −6.28%.", why: "The AI sell-off went global — Seoul's chip giants led the fall.", scene: sceneKospi },
+  { kicker: "SYDNEY · 4 DEC 2026", badge: "CONFIRMED", headline: "SYDNEY SWELTERS PAST 41°C", deck: "41.1°C at airport; night 25.5°C.", why: "The season's first major heatwave, with total fire bans across the city.", scene: sceneSydney },
+  { kicker: "PARIS · 4 DEC 2026", badge: "CONFIRMED", headline: "OECD LIFTS GROWTH TO 3.2%", deck: "Growth raised to 3.2%; AI cited.", why: "The world economy is growing faster than expected — despite the energy-shock warning.", scene: sceneOecd },
+  { kicker: "LONDON · 4 DEC 2026", badge: "CONFIRMED", headline: "FTSE 100 BREAKS 11,000", deck: "First time past 11,000.", why: "London's index crossed 11,000 for the first time ever.", scene: sceneFtse },
+  { kicker: "PARIS · 4 DEC 2026", badge: "CONFIRMED", headline: "40 NATIONS TARGET SHADOW FLEET", deck: "600+ ships; boarding to tighten.", why: "Forty nations agreed to choke the fleet funding Russia's war.", scene: sceneParis },
+  { kicker: "GENEVA · 4 DEC 2026", badge: "CONFIRMED", headline: "CHESS GAME 9: DRAW", deck: "Draw in 41 moves; lead 5.5–3.5.", why: "The challenger let a win slip — the title race stays open with five games left.", scene: sceneChess },
 ];
 interface Brief {
   kicker: string;
@@ -635,51 +638,63 @@ const BRIEFS: Brief[] = [
   { kicker: "WASHINGTON · 4 DEC 2026", badge: "CONFIRMED", headline: "TRUMP BACKS ISRAEL STRIKES" },
   { kicker: "KYIV · 4 DEC 2026", badge: "CONFIRMED", headline: "KYIV TOLL 14, 88 HURT" },
   { kicker: "BLACK SEA · 4 DEC 2026", badge: "CLAIM", headline: "RUSSIA CLAIMS SHIP HIT" },
-  { kicker: "MOSCOW · 4 DEC 2026", badge: "CONFIRMED", headline: "MOSCOW SUMMONS UK ENVOYS" },
-  { kicker: "MOSCOW · 4 DEC 2026", badge: "CLAIM", headline: "RUSSIA CLAIMS 918 DOWNED" },
+  { kicker: "GREENBELT · 4 DEC 2026", badge: "CONFIRMED", headline: "BOLTON: 6 MONTHS, $2.25M FINE" },
+  { kicker: "SEOUL · 4 DEC 2026", badge: "CONFIRMED", headline: "YOON SENTENCE CUT TO 23 YEARS" },
   { kicker: "TEHRAN · 4 DEC 2026", badge: "CONFIRMED", headline: "PAKISTAN PM IN TEHRAN" },
-  { kicker: "UN HQ · 4 DEC 2026", badge: "OFFICIAL", headline: "IRAN BLAMES US FOR CHAOS" },
   { kicker: "NYALA, SUDAN · 4 DEC 2026", badge: "CONFIRMED", headline: "WORLD VISION SITE HIT" },
   { kicker: "YORK · 4 DEC 2026", badge: "CONFIRMED", headline: "TRUMP BEATS O’SULLIVAN 6–4" },
   { kicker: "FRANKFURT · 4 DEC 2026", badge: "CONFIRMED", headline: "ECB: DECEMBER HIKE PRUDENT" },
-  { kicker: "LONDON · 4 DEC 2026", badge: "CONFIRMED", headline: "GOLD SLIDES AS DOLLAR SOARS" },
   { kicker: "ROME · 4 DEC 2026", badge: "CONFIRMED", headline: "ITALY STRIKE HALTS FLIGHTS" },
   { kicker: "THE HAGUE · 4 DEC 2026", badge: "CONFIRMED", headline: "DUTERTE TRIAL: ALSTON TESTIFIES" },
+  { kicker: "BEIRUT · 4 DEC 2026", badge: "CONFIRMED", headline: "HEZBOLLAH 'DAY OF RAGE'" },
+  { kicker: "MONTEVIDEO · 4 DEC 2026", badge: "CONFIRMED", headline: "MILEI TAKES MERCOSUR HELM" },
 ];
 
 // ---------------------------------------------------------------- layout
 const NUMBERS =
-  "JOBS −6,000 · NASDAQ −2.37% · BITCOIN < $50,000 · PAPUA 62 · FTSE 11,000 · KOSPI −5.01% · RBI 6.00% · SYDNEY 41.1°C · CHESS 5.5–3.5";
+  "JOBS −6,000 · NASDAQ −2.37% · BITCOIN < $50,000 · PAPUA 62 · KYIV 14 + 2 · TUNISIA 23+ · FTSE 11,000 · KOSPI −5.01% · RBI 6.00% · SYDNEY 41.1°C";
+const TIMELINE =
+  "04:30 RBI HIKES 6.00% · 06:30 KOSPI −5.01% · 13:30 US JOBS −6,000 · 19:22 KYIV STRIKES · 21:00 WALL ST −1.47%";
 const DATE_CHECKS = [
+  "CUT — REAGAN FORUM KEYNOTE: 16:00 PST 4 DEC = 00:00 UTC 5 DEC.",
   "CUT — GAMBIA VOTE: election is Sat 5 Dec, not 4 Dec.",
   "CUT — GONZÁLEZ RETURNS: landed Thu 3 Dec, not 4 Dec.",
   "CUT — NEPAL TOLL 5,366: conflicts with 3,915 declared.",
-  "CUT — RIEMANN PROOF: Clay undecided, proof 20 Nov.",
 ];
-const TALLY = "USA 6 · EUROPE 12 · MIDEAST 3 · ASIA 3 · OCEANIA 3 · AFRICA 1 · GLOBAL 2";
+const TALLY = "USA 6 · EUROPE 10 · MIDEAST 3 · ASIA 4 · OCEANIA 3 · AFRICA 2 · GLOBAL 1 · LATAM 1";
 
 function render(): void {
   fill(PAPER);
 
   // ---- masthead
-  drawTextCentered(F_TITLE(), W / 2, 46, "THE WORLD IN ONE DAY", INK);
-  drawTextCentered(F_KICK(), W / 2, 62, "FRIDAY, 4 DECEMBER 2026  ·  30 DATED STORIES  ·  7 REGIONS", MUTED);
-  rect(8, 68, W - 16, 2, INK);
+  drawTextCentered(F_TITLE(), W / 2, 40, "THE WORLD IN ONE DAY", INK);
+  drawTextCentered(F_KICK(), W / 2, 56, "FRIDAY, 4 DECEMBER 2026  ·  30 DATED STORIES  ·  8 REGIONS", MUTED);
+  rect(8, 62, W - 16, 2, INK);
 
   // ---- BY THE NUMBERS band
-  rect(8, 74, W - 16, 34, INK);
-  rect(8, 74, 120, 34, RED);
-  drawTextCentered(F_KICK(), 8 + 60, 74 + 22, "BY THE NUMBERS", WHITE);
+  rect(8, 68, W - 16, 28, INK);
+  rect(8, 68, 120, 28, RED);
+  drawTextCentered(F_KICK(), 8 + 60, 68 + 19, "BY THE NUMBERS", WHITE);
   const numFont = F_KICK();
   const numW = textWidth(numFont, NUMBERS);
   if (numW > W - 16 - 120 - 16) warnings.push(`NUMBERS STRIP OVERFLOW: ${Math.round(numW)}px`);
-  drawText(numFont, 132, 74 + 22, NUMBERS, PAPER);
+  drawText(numFont, 132, 68 + 19, NUMBERS, PAPER);
+
+  // ---- UTC TIMELINE strip (only verified UTC anchors — never invent a time)
+  rect(8, 100, W - 16, 22, WHITE);
+  hline(8, 100, W - 16, INK);
+  hline(8, 121, W - 16, INK);
+  rect(8, 100, 110, 22, RED);
+  drawTextCentered(F_KICK(), 8 + 55, 100 + 16, "UTC TIMELINE", WHITE);
+  const tlW = textWidth(numFont, TIMELINE);
+  if (tlW > W - 16 - 110 - 16) warnings.push(`TIMELINE STRIP OVERFLOW: ${Math.round(tlW)}px`);
+  drawText(numFont, 128, 100 + 16, TIMELINE, INK);
 
   // ---- leads (3 columns)
   const leadXs = [8, 347, 686];
   const leadW = 330;
-  const leadY = 116;
-  const artH = 108;
+  const leadY = 128;
+  const artH = 72;
   LEADS.forEach((ld, i) => {
     const x = leadXs[i];
     // art box, then a hard gap, then text — headline never touches art
@@ -690,15 +705,15 @@ function render(): void {
     drawText(F_KICK(), x, textY + 10, ld.kicker, RED);
     drawBadge(x + leadW, textY, ld.badge);
     drawWrapped(F_LEAD(), x, textY + 10 + 31, 31, ld.headline, leadW, 2, INK, "LEAD " + (i + 1));
-    drawWrapped(F_DECK(), x, textY + 10 + 31 + 31 + 17, 17, ld.deck, leadW, 2, MUTED, "LEAD-DECK " + (i + 1));
+    drawWrapped(F_DECK(), x, textY + 10 + 31 + 31 + 17, 17, ld.deck, leadW, 3, MUTED, "LEAD-DECK " + (i + 1));
   });
 
   // ---- mains (4 cols x 3 rows)
   const mainXs = [8, 262, 516, 770];
   const mainW = 246;
-  const mainY0 = 344;
-  const rowH = 127;
-  const mainArtH = 44;
+  const mainY0 = 338;
+  const rowH = 151;
+  const mainArtH = 38;
   MAINS.forEach((m, i) => {
     const col = i % 4;
     const row = Math.floor(i / 4);
@@ -712,13 +727,14 @@ function render(): void {
     drawBadge(x + mainW, textY, m.badge);
     drawWrapped(F_MAIN(), x, textY + 10 + 19, 19, m.headline, mainW, 2, INK, "MAIN " + (i + 1));
     drawWrapped(F_SMALL(), x, textY + 10 + 19 + 19 + 14, 14, m.deck, mainW, 1, MUTED, "MAIN-DECK " + (i + 1));
+    drawWrapped(F_SMALL(), x, textY + 10 + 19 + 19 + 14 + 13, 13, "WHY: " + m.why, mainW, 3, INK, "MAIN-WHY " + (i + 1));
   });
 
   // ---- briefs (3 cols x 5 rows, one line each — no wrap overlap)
   const briefXs = [8, 347, 686];
   const briefW = 330;
-  const briefY0 = 728;
-  const briefRowH = 32;
+  const briefY0 = 797;
+  const briefRowH = 26;
   BRIEFS.forEach((b, i) => {
     const col = i % 3;
     const row = Math.floor(i / 3);
@@ -727,27 +743,29 @@ function render(): void {
     const num = String(i + 4);
     drawText(F_KICK(), x, y + 9, b.kicker + " · ", MUTED);
     drawText(F_KICK(), x + textWidth(F_KICK(), b.kicker + " · "), y + 9, b.badge, badgeColor(b.badge));
-    drawText(F_BRIEF(), x, y + 28, num + ".", RED);
+    drawText(F_BRIEF(), x, y + 25, num + ".", RED);
     const numW = textWidth(F_BRIEF(), num + ". ");
-    drawWrapped(F_BRIEF(), x + numW, y + 28, 16, b.headline, briefW - numW, 1, INK, "BRIEF " + (i + 4));
+    drawWrapped(F_BRIEF(), x + numW, y + 25, 16, b.headline, briefW - numW, 1, INK, "BRIEF " + (i + 4));
   });
 
   // ---- bottom: map (left) + DATE CHECK (right)
-  const botY = 896;
-  const botH = 120;
+  const botY = 933;
+  const botH = 88;
   rect(8, botY, 508, botH, WHITE);
   rect(8, botY, 508, 1, INK);
   rect(524, botY, 492, botH, WHITE);
   rect(524, botY, 492, 1, INK);
-  drawText(F_BADGE(), 16, botY + 14, "30 STORIES · 7 REGIONS", INK);
-  drawText(F_BADGE(), 532, botY + 14, "DATE CHECK — WHAT WE CUT (NOT 4 DEC)", RED);
-  drawMap(16, botY + 20, 492, 60);
-  drawText(F_KICK(), 16, botY + 104, TALLY, MUTED);
-  drawText(F_KICK(), 16, botY + 112, "SOURCES: REUTERS · AP · WSJ · AL JAZEERA · AFP · BBC · CHESS.COM", MUTED);
+  drawText(F_BADGE(), 16, botY + 12, "30 STORIES · 8 REGIONS", INK);
+  drawText(F_BADGE(), 532, botY + 12, "DATE CHECK — WHAT WE CUT (NOT 4 DEC)", RED);
+  if (textWidth(F_KICK(), TALLY) > 492) warnings.push(`TALLY OVERFLOW: ${Math.round(textWidth(F_KICK(), TALLY))}px`);
+  drawMap(16, botY + 18, 492, 42);
+  drawText(F_KICK(), 16, botY + 74, TALLY, MUTED);
+  drawText(F_KICK(), 16, botY + 83, "SOURCES: REUTERS · AP · WSJ · AL JAZEERA · AFP · BBC · CHESS.COM", MUTED);
   DATE_CHECKS.forEach((dc, i) => {
-    drawText(F_SMALL(), 532, botY + 36 + i * 16, dc, INK);
+    if (textWidth(F_SMALL(), dc) > 492) warnings.push(`DATE CHECK OVERFLOW: "${dc}"`);
+    drawText(F_SMALL(), 532, botY + 30 + i * 13, dc, INK);
   });
-  drawText(F_KICK(), 532, botY + 112, "EVERY STORY ABOVE IS DATED 4 DEC 2026.", MUTED);
+  drawText(F_KICK(), 532, botY + 83, "EVERY STORY ABOVE IS DATED 4 DEC 2026.", MUTED);
 }
 
 // Schematic world map with numbered pins for the 15 lead+main stories.
@@ -776,7 +794,7 @@ function drawMap(x0: number, y0: number, w: number, h: number): void {
   }
   const pins: [number, number, number][] = [
     [70, 22, 1], [438, 70, 2], [272, 10, 3], [84, 30, 4], [60, 28, 5],
-    [46, 34, 6], [330, 44, 7], [366, 40, 8], [424, 62, 9], [416, 28, 10],
+    [236, 46, 6], [330, 44, 7], [366, 40, 8], [424, 62, 9], [416, 28, 10],
     [458, 82, 11], [212, 56, 12], [240, 8, 13], [256, 30, 14], [284, 26, 15],
   ];
   const f = F_KICK();

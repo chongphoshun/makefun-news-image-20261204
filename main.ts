@@ -1,9 +1,12 @@
-// news-image-20261204 v2.2 — "THE WORLD IN ONE DAY"
-// Medium revision of v2.1, Node 22, zero dependencies. Renders 30 verified
-// stories (3 leads + 12 mains + 15 briefs) to /output/entry.png, 1024x1024.
-// v2.2: WHY IT MATTERS on every main card, UTC TIMELINE strip, Reagan main
-// dropped (speech 00:00 UTC 5 Dec — now in DATE CHECK), Tunisia/Bolton/Yoon/
-// Hezbollah/Milei added, region tally recomputed (8 regions).
+// news-image-20261204 v2.3 — "THE WORLD IN ONE DAY"
+// Breadth revision attempt of v2.2, Node 22, zero dependencies. Renders 30
+// verified stories (3 leads + 12 mains + 15 briefs) to /output/entry.png.
+// v2.3: Phase-1 verification of the judge-named missing stories (F-16,
+// Sarov, Shiveluch, Cuba, Austria, Uzbekistan) was NOT completed, so NO
+// new story was added — breadth stays 30 (verify-or-drop). Changes vs v2.2:
+// Kyiv toll reframed (13/14/+2 triple number removed — the "13" is gone,
+// strip shows one toll number "KYIV 14"); glyph fixes for chars missing
+// from the atlases (curly quotes/apostrophe/Á rendered as gaps).
 // Text is drawn from embedded DejaVu Serif/Sans glyph atlases in ./fonts
 // (generated from system fonts at build time; no font dependency at run).
 // Deterministic: no clock, no randomness, fixed palettes.
@@ -594,14 +597,14 @@ const LEADS: Lead[] = [
     kicker: "WAMENA, PAPUA · 4 DEC 2026",
     badge: "OFFICIAL",
     headline: "PAPUA TOLL 62",
-    deck: "Police say at least 62 dead, 69 hurt, 11,111 displaced; order “gradually returning”.",
+    deck: "Police say at least 62 dead, 69 hurt, 11,111 displaced; order \"gradually returning\".",
     scene: scenePapua,
   },
   {
     kicker: "KYIV · 4 DEC 2026",
     badge: "CONFIRMED",
     headline: "KYIV MOURNS",
-    deck: "Day of mourning for 13 killed in 2–3 Dec strikes — then fresh evening missiles hit homes: 2 killed, 11+ wounded.",
+    deck: "Day of mourning in Kyiv for the 2–3 Dec strikes — then fresh evening missiles hit homes: 2 killed, 11+ wounded.",
     scene: sceneKyiv,
   },
 ];
@@ -642,7 +645,7 @@ const BRIEFS: Brief[] = [
   { kicker: "SEOUL · 4 DEC 2026", badge: "CONFIRMED", headline: "YOON SENTENCE CUT TO 23 YEARS" },
   { kicker: "TEHRAN · 4 DEC 2026", badge: "CONFIRMED", headline: "PAKISTAN PM IN TEHRAN" },
   { kicker: "NYALA, SUDAN · 4 DEC 2026", badge: "CONFIRMED", headline: "WORLD VISION SITE HIT" },
-  { kicker: "YORK · 4 DEC 2026", badge: "CONFIRMED", headline: "TRUMP BEATS O’SULLIVAN 6–4" },
+  { kicker: "YORK · 4 DEC 2026", badge: "CONFIRMED", headline: "TRUMP BEATS O'SULLIVAN 6–4" },
   { kicker: "FRANKFURT · 4 DEC 2026", badge: "CONFIRMED", headline: "ECB: DECEMBER HIKE PRUDENT" },
   { kicker: "ROME · 4 DEC 2026", badge: "CONFIRMED", headline: "ITALY STRIKE HALTS FLIGHTS" },
   { kicker: "THE HAGUE · 4 DEC 2026", badge: "CONFIRMED", headline: "DUTERTE TRIAL: ALSTON TESTIFIES" },
@@ -652,13 +655,13 @@ const BRIEFS: Brief[] = [
 
 // ---------------------------------------------------------------- layout
 const NUMBERS =
-  "JOBS −6,000 · NASDAQ −2.37% · BITCOIN < $50,000 · PAPUA 62 · KYIV 14 + 2 · TUNISIA 23+ · FTSE 11,000 · KOSPI −5.01% · RBI 6.00% · SYDNEY 41.1°C";
+  "JOBS −6,000 · NASDAQ −2.37% · BITCOIN < $50,000 · PAPUA 62 · KYIV 14 · TUNISIA 23+ · FTSE 11,000 · KOSPI −5.01% · RBI 6.00% · SYDNEY 41.1°C";
 const TIMELINE =
   "04:30 RBI HIKES 6.00% · 06:30 KOSPI −5.01% · 13:30 US JOBS −6,000 · 19:22 KYIV STRIKES · 21:00 WALL ST −1.47%";
 const DATE_CHECKS = [
   "CUT — REAGAN FORUM KEYNOTE: 16:00 PST 4 DEC = 00:00 UTC 5 DEC.",
   "CUT — GAMBIA VOTE: election is Sat 5 Dec, not 4 Dec.",
-  "CUT — GONZÁLEZ RETURNS: landed Thu 3 Dec, not 4 Dec.",
+  "CUT — GONZALEZ RETURNS: landed Thu 3 Dec, not 4 Dec.",
   "CUT — NEPAL TOLL 5,366: conflicts with 3,915 declared.",
 ];
 const TALLY = "USA 6 · EUROPE 10 · MIDEAST 3 · ASIA 4 · OCEANIA 3 · AFRICA 2 · GLOBAL 1 · LATAM 1";
